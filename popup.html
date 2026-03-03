@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Easy Cache</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 12px;
+        min-width: 420px;
+      }
+      button {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #444;
+        white-space: pre-wrap;
+      }
+      hr {
+        margin: 10px 0;
+        border: 0;
+        border-top: 1px solid #ddd;
+      }
+      .label {
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+      .configInput {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 8px;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      #saveConfigBtn {
+        width: auto;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      #codesList {
+        max-height: 160px;
+        overflow: auto;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      .codeRow {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+      .codeRow input[type="radio"] {
+        margin: 0;
+      }
+      .codeValue {
+        flex: 1;
+        word-break: break-all;
+      }
+      .delBtn {
+        border: 1px solid #ccc;
+        background: #f6f6f6;
+        font-size: 11px;
+        padding: 2px 6px;
+        cursor: pointer;
+      }
+      #addRow {
+        display: flex;
+        gap: 6px;
+      }
+      #newCode {
+        flex: 1;
+        padding: 4px 6px;
+        font-size: 12px;
+      }
+      #addBtn {
+        width: auto;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="runBtn">Fetch and Fill</button>
+    <div id="status"></div>
+
+    <hr />
+    <div class="label">Config</div>
+    <input id="configUrl" class="configInput" type="text" placeholder="Cache URL" />
+    <input id="configPrefix" class="configInput" type="text" placeholder="Key prefix" />
+    <input id="sourceSelector" class="configInput" type="text" placeholder="Source selector (example: #sourceField)" />
+    <input id="targetSelector" class="configInput" type="text" placeholder="Target selector (example: #targetField)" />
+    <button id="saveConfigBtn">Save Config</button>
+
+    <hr />
+    <div class="label">User Codes</div>
+    <div id="codesList"></div>
+    <div id="addRow">
+      <input id="newCode" type="text" placeholder="Add user code" />
+      <button id="addBtn">Add</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
